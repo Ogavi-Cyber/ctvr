@@ -1,0 +1,18 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: CTVR Docs
+  structure:
+    - type: section
+      key: section-2
+      title: Methodology
+      path: documentation
+      icon: book-blank
+      default: true
+      children:
+        - type: space
+          key: space-2
+          title: Methodology
+          path: documentation
+          default: true
+          content:
+            directory: ./documentation

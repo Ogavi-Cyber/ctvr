@@ -1,0 +1,43 @@
+# Deploys the CTVR calculator (calculator/site/) to GitHub Pages.
+# Copyright 2026 Ogavi Holdings LLC. SPDX-License-Identifier: AGPL-3.0-or-later
+name: Deploy calculator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "calculator/**"
+      - "model/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Runs only once the repository is public and GitHub Pages is turned on.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the calculator from the current model
+        run: python3 calculator/build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: calculator/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

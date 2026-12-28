@@ -1,0 +1,150 @@
+{
+  "_notice": "Template dedicated to the public domain under CC0 1.0 by Ogavi Holdings LLC. Ratings made with it belong to whoever makes them. CTVR(TM) is a trademark of Ogavi Holdings LLC.",
+  "ctvr_version": "0.6",
+  "entity": {
+    "name": "",
+    "type": "company",
+    "home_jurisdiction": ""
+  },
+  "assessed": "YYYY-MM-DD",
+  "rater": "",
+  "rater_relationship": "none",
+  "mode": "outside-in",
+  "jurisdiction_basis": "Home-jurisdiction test (T trade restrictions, C documented state collection, L compelled cooperation); for US organizations, the 15 CFR 791.4 list as of YYYY-MM-DD",
+  "jurisdictions": [
+    {
+      "jurisdiction": "",
+      "criteria_met": [],
+      "evidence": "",
+      "confidence": null
+    }
+  ],
+  "scope_note": "Which products were rated and why.",
+  "factors": {
+    "NC": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "IC": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "XC": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "ST": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "MV": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "DP": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "CT": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "GF": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "OC": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "TT": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    },
+    "PV": {
+      "score": "X",
+      "confidence": null,
+      "rationale": "",
+      "evidence": []
+    }
+  },
+  "attested_floors": [],
+  "products": [
+    {
+      "name": "",
+      "factors": {
+        "UC": {
+          "score": "X",
+          "confidence": null,
+          "rationale": "",
+          "evidence": []
+        },
+        "TK": {
+          "score": "X",
+          "confidence": null,
+          "rationale": "",
+          "evidence": []
+        },
+        "IV": {
+          "score": "X",
+          "confidence": null,
+          "rationale": "",
+          "evidence": []
+        },
+        "PP": {
+          "score": "X",
+          "confidence": null,
+          "rationale": "",
+          "evidence": []
+        },
+        "RB": {
+          "score": "X",
+          "confidence": null,
+          "rationale": "",
+          "evidence": []
+        },
+        "EX": {
+          "score": "X",
+          "confidence": null,
+          "rationale": "",
+          "evidence": []
+        }
+      }
+    }
+  ],
+  "crown_jewels": [],
+  "likely_approaches": [],
+  "recent_events": [],
+  "_notes": {
+    "score": "0-4, or \"X\" when the evidence cannot settle the factor",
+    "confidence": "H, M or L, as defined in Rater rules: Confidence levels",
+    "evidence": "list of {claim, source, url, date}",
+    "attested_floors": "list of {id: EXP|DEF, confidence, evidence: [...]}; automatic floors are applied by the scorer; an inside-out rating may cite the organization's own record by name, owner and date, without copying it",
+    "products": "set NC and IC on a product explicitly if it should carry the critical-infrastructure floor",
+    "entity.type": "company | academic | public | nonprofit (see The 17 factors: Organizations, products and entity types)",
+    "rater_relationship": "'none', or describe any relationship between the rater and the organization",
+    "recent_events": "list of {event, date} for awards, launches, trusted-list additions, funding rounds",
+    "mode": "outside-in (public evidence only) or inside-out (some scores may rest on the organization's own records); recorded in the vector as RM:O or RM:I",
+    "crown_jewels": "the one to three assets that drive the scores, products or the systems behind them"
+  }
+}

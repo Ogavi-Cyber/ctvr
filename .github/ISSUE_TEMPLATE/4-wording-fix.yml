@@ -1,0 +1,36 @@
+name: Wording fix
+description: Fix a typo or unclear wording in the docs.
+title: "[Wording] "
+labels: ["wording"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page and section
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current wording
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested wording
+    validations:
+      required: true
+  - type: input
+    id: ai-tools
+    attributes:
+      label: AI tools used
+      description: If an AI tool drafted or changed what you submit, name the tool and say what it did. Leave this blank if you used none.
+      placeholder: "Tool name, and what it did"
+  - type: checkboxes
+    id: cla
+    attributes:
+      label: Before you submit
+      options:
+        - label: I agree that what I submit is a Contribution under the [CTVR Contributor License Agreement](https://github.com/Ogavi-Cyber/ctvr/blob/main/CLA.md), version 1.0.
+          required: true

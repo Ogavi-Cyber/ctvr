@@ -1,0 +1,627 @@
+{
+  "name": "Common Target Value Rating",
+  "short": "CTVR",
+  "version": "0.6",
+  "description": "An open method for rating how valuable an organization and its products are to adversaries.",
+  "copyright": "© 2026 Ogavi Holdings LLC",
+  "license": "CC-BY-SA-4.0",
+  "trademarks": "CTVR(TM) and Common Target Value Rating(TM) are trademarks of Ogavi Holdings LLC; see TRADEMARKS.md",
+  "status": "public draft",
+  "official_source": "Official CTVR method material comes only from ctvr.org, and only ctvr.org or the CTVR trademark owner can designate a rating official. Copies or ratings published elsewhere are not official.",
+  "accepted_prefixes": {
+    "CTVR:0.6": "current"
+  },
+  "scale": "Each factor is scored 0-4 against written anchors. X = could not be determined from the available evidence.",
+  "unknown_point_value": 2,
+  "blend": {
+    "base": 0.7,
+    "peak": 0.3
+  },
+  "attention_window_days": 90,
+  "entity_types": [
+    {
+      "id": "company",
+      "code": "C",
+      "name": "Company",
+      "notes": {}
+    },
+    {
+      "id": "academic",
+      "code": "A",
+      "name": "Academic or research institution",
+      "notes": {
+        "MV": "Use annual research expenditure or operating budget in place of revenue.",
+        "RB": "Count students, researchers, sponsored programs and partner organizations served in place of customers.",
+        "TK": "Score the research portfolio: sponsored defense, energy and intelligence research, labs and centers.",
+        "PP": "Score research systems, shared computing and lab networks that partners connect to."
+      }
+    },
+    {
+      "id": "public",
+      "code": "P",
+      "name": "Public-sector body",
+      "notes": {
+        "MV": "Use the annual operating budget in place of revenue; count tax, benefit and payment flows handled.",
+        "RB": "Count residents or constituents served in place of customers.",
+        "NC": "Score the public services that depend on the body (water, emergency services, elections, benefits)."
+      }
+    },
+    {
+      "id": "nonprofit",
+      "code": "N",
+      "name": "Nonprofit or health system",
+      "notes": {
+        "MV": "Use the annual operating budget in place of revenue; count patient billing and donor payment flows.",
+        "RB": "Count patients, members or beneficiaries served in place of customers."
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "CON",
+      "name": "Consequence",
+      "question": "Who gets hurt if this organization or product is compromised?"
+    },
+    {
+      "id": "ESP",
+      "name": "Espionage Appeal",
+      "question": "What would a foreign state, or a state-backed competitor, gain?"
+    },
+    {
+      "id": "CRM",
+      "name": "Criminal Appeal",
+      "question": "What would a criminal gain?"
+    },
+    {
+      "id": "LEV",
+      "name": "Leverage",
+      "question": "How far does a compromise travel downstream?"
+    },
+    {
+      "id": "GEO",
+      "name": "Geopolitical Exposure",
+      "question": "Where are operations, money, and technology partnerships tied?"
+    },
+    {
+      "id": "VIS",
+      "name": "Public Profile",
+      "question": "How much attention, leverage, or symbolism would an attack bring?"
+    },
+    {
+      "id": "ACC",
+      "name": "Reachability",
+      "question": "How easily can attackers reach it, by design?"
+    }
+  ],
+  "factors": [
+    {
+      "id": "NC",
+      "name": "National Consequence",
+      "group": "CON",
+      "level": "both",
+      "anchors": [
+        "No connection to critical infrastructure, government, or defense.",
+        "Minor, easily replaced supplier to critical-infrastructure or government organizations.",
+        "Meaningful supplier to a critical-infrastructure sector or to government agencies, including services an operator relies on (operational technology [OT] software, managed IT for utilities or municipalities); compromise causes local or organizational disruption.",
+        "Supports a National Critical Function at regional or national scale, or has a significant government, defense, or intelligence customer base.",
+        "Compromise could degrade a National Critical Function or a national defense capability nationwide; the organization or technology is publicly named by government as strategically critical."
+      ],
+      "evidence": "Cybersecurity and Infrastructure Security Agency (CISA) National Critical Functions list; annual report customer and segment disclosures; government contract awards (USAspending.gov, SAM.gov); government strategy documents and press releases naming the organization or technology."
+    },
+    {
+      "id": "IC",
+      "name": "Industry Concentration",
+      "group": "CON",
+      "level": "both",
+      "anchors": [
+        "Many substitutes; small market share.",
+        "Notable vendor; customers can switch within weeks.",
+        "Top-five vendor in a segment, or switching takes months.",
+        "Dominant in a segment (roughly 30% share or more) or deep lock-in across an industry.",
+        "De facto standard or sole source for one or more industries (roughly 50% share or more, or no practical substitute within a year)."
+      ],
+      "evidence": "Analyst market-share reports; annual report competition section; trade press; customer case studies."
+    },
+    {
+      "id": "UC",
+      "name": "User Consequence",
+      "group": "CON",
+      "level": "product",
+      "anchors": [
+        "No personal data and no safety function.",
+        "Basic contact or business data; small user base.",
+        "Personal data of 100,000+ people, sensitive data of a few, or a safety function for a limited user base.",
+        "Sensitive data (health, financial, biometric, precise location, children) of 1M+ people, or a safety-critical function.",
+        "Sensitive data of 10M+ people or population scale, or life-safety functions at scale."
+      ],
+      "evidence": "Privacy policy and data categories; user counts in filings or marketing materials; regulatory status with the Food and Drug Administration (FDA), National Highway Traffic Safety Administration (NHTSA), Federal Aviation Administration (FAA), or North American Electric Reliability Corporation (NERC); breach notifications filed with state attorneys general or the Department of Health and Human Services (HHS)."
+    },
+    {
+      "id": "TK",
+      "name": "Technology and Know-How",
+      "group": "ESP",
+      "level": "product",
+      "anchors": [
+        "Commodity technology and ordinary know-how.",
+        "Uses emerging technology or standard processes; nothing distinctive.",
+        "Distinctive IP, process know-how or algorithms in a critical and emerging technology (CET) area, in a sector prioritized by an adversary's published state plan, or in a Defense Counterintelligence and Security Agency (DCSA) top-targeted technology category.",
+        "Recognized leader, or holder of hard-to-replicate IP, process know-how, or proprietary algorithms, in such an area; or holds commercial intelligence (pricing, negotiation, M&A plans) a state-backed competitor would use.",
+        "Global frontier leader in a technology that governments treat as a national priority (for example, advanced AI compute, leading-edge semiconductors, quantum, and hypersonics)."
+      ],
+      "evidence": "The home jurisdiction's national list of critical technologies (for the US, the Critical and Emerging Technologies List in Appendix A of the August 2026 National Security Science and Technology Strategy, which updates the February 2024 National Science and Technology Council (NSTC) list); adversary state plans (for example, the ten Made in China 2025 sectors); top-targeted categories in the latest edition of DCSA Targeting U.S. Technologies; patents; product announcements; research publications; government R&D grants. Mature industries count when their process know-how is distinctive."
+    },
+    {
+      "id": "XC",
+      "name": "Export Control and Defense Nexus",
+      "group": "ESP",
+      "level": "both",
+      "anchors": [
+        "No controlled items and no defense work (for example, EAR99 in the US).",
+        "Only widely available controlled items (for example, mass-market encryption).",
+        "Items needing export licenses for some destinations, or minor government contracts.",
+        "Military-list items or advanced-technology dual-use items (for example, International Traffic in Arms Regulations [ITAR] items or advanced Export Control Classification Numbers [ECCNs] in the US), significant defense or intelligence contracts, or being listed on a government trusted-supplier list (for example, the Defense Innovation Unit's Blue UAS list or a trusted foundry program).",
+        "Products specifically targeted by country-specific export-control rules, the organization is named in such rules, or the organization is a major defense prime."
+      ],
+      "evidence": "The home jurisdiction's export-control regime and the multilateral lists it implements (Wassenaar Arrangement, Missile Technology Control Regime, Australia Group, Nuclear Suppliers Group). US examples: published ECCN classification statements, Bureau of Industry and Security (BIS) rules in the Federal Register, the Entity List, and Directorate of Defense Trade Controls (DDTC) registrations. Also included are contract awards, trusted-supplier lists, and export-control risk factors in annual reports."
+    },
+    {
+      "id": "IV",
+      "name": "Intelligence Value of Holdings",
+      "group": "ESP",
+      "level": "product",
+      "anchors": [
+        "Holds nothing of intelligence use.",
+        "Business data of limited intelligence use.",
+        "Data on many individuals, or hosts business-sensitive data for customers.",
+        "Bulk sensitive personal data (genomic, biometric, precise location, health, financial); data on government personnel or critical-infrastructure operators; classified or national-security mission data; or a service firm (managed service provider, law, consulting, staffing) that holds sensitive data or access for many organizations in defense, government, or critical infrastructure.",
+        "Bulk sensitive data on government or military personnel; population-scale sensitive datasets; national-security mission data for many programs or agencies; or the communications of many organizations (telecom, email, collaboration, cloud hosting)."
+      ],
+      "evidence": "Product descriptions and privacy policies; data categories under the Department of Justice (DOJ) bulk sensitive data rule (28 CFR Part 202); government customer lists; hosting, communications, and professional services offered; publicly disclosed classified facilities or programs."
+    },
+    {
+      "id": "ST",
+      "name": "State Targeting History",
+      "group": "ESP",
+      "level": "both",
+      "anchors": [
+        "No public evidence, and the sector is not named in official warnings.",
+        "The sector appears in general government advisories about state-sponsored activity.",
+        "The technology category or sector is named in an official counterintelligence product (DCSA top-targeted categories or a National Counterintelligence and Security Center (NCSC) Safeguarding Our Future bulletin); its own products are named in state-actor advisories; or the products were exploited in the wild with no attributed actor (CISA Known Exploited Vulnerabilities [KEV] catalog; low confidence).",
+        "Credible public reporting of organization-specific state-linked intrusion, IP theft, insider recruitment, or capability extraction; or the products are the target of state-directed illicit procurement or smuggling.",
+        "A government indictment, advisory, or official attribution names the organization as a state-actor victim within the last five years, or there are repeated attributed campaigns against it."
+      ],
+      "evidence": "DOJ press releases and indictments; joint advisories from CISA, the Federal Bureau of Investigation (FBI), and the National Security Agency (NSA); DCSA Targeting U.S. Technologies (latest edition); NCSC Safeguarding Our Future bulletins; CISA KEV; vendor threat-intelligence reports; Securities and Exchange Commission (SEC) Form 8-K Items 1.05 and 8.01 disclosures. Collectors often present as commercial firms or work through intermediaries and front companies, including allies seeking to circumvent export controls; never infer anything from people's nationality."
+    },
+    {
+      "id": "MV",
+      "name": "Monetization Value",
+      "group": "CRM",
+      "level": "company",
+      "anchors": [
+        "Revenue under $10M; little data worth selling.",
+        "Revenue of $10M-$100M, or modest data worth selling.",
+        "Revenue of $100M-$1B, holds payment data or credentials that are sellable at moderate scale, or makes large recurring payments to known suppliers.",
+        "Revenue of $1B-$10B, or large payment or crypto flows, or large sellable datasets.",
+        "Revenue over $10B, or handles financial transactions or crypto custody at scale."
+      ],
+      "evidence": "Use the last completed fiscal year. Convert non-USD figures at that year's average exchange rate from a central bank or the IMF and cite the rate; do not adjust for purchasing power. Evidence ladder: mandatory filings (annual reports, securities filings, company-registry accounts, US Form 990, published public budgets) support High confidence; figures the organization discloses itself, audited numbers in funding or bond documents, or government spending records of amounts paid to the organization in that year support Medium; estimates (headcount times a cited sector revenue-per-employee figure, data-vendor or press estimates, run rates) support Low. If a disclosed or estimated figure (not a filed one) is within about 20% of a band boundary, record Low confidence. Note payment, custody and supplier-payment flows.",
+      "explain": "Bands are in US dollars, and each covers a tenfold range, so a rough estimate usually falls into the right band. Criminals value targets by what they can extract in hard currency or crypto, which is why absolute size matters and purchasing power does not."
+    },
+    {
+      "id": "DP",
+      "name": "Disruption Pressure",
+      "group": "CRM",
+      "level": "both",
+      "anchors": [
+        "Days of downtime are tolerable.",
+        "Downtime is costly but not urgent.",
+        "Revenue stops while systems are down (e-commerce, SaaS); hours matter.",
+        "Physical operations stop (manufacturing, logistics, OT), creating strong pressure to pay promptly.",
+        "Life-safety or public services depend on uptime (hospitals, utilities, emergency services); an outage would have regional public impact (fuel, water, power, health) or cause downstream customers to stop too."
+      ],
+      "evidence": "Business model and operations described in filings; sector; publicly reported impacts of past outages."
+    },
+    {
+      "id": "CT",
+      "name": "Criminal and Hacktivist Targeting History",
+      "group": "CRM",
+      "level": "both",
+      "anchors": [
+        "No public evidence.",
+        "The sector is frequently hit by ransomware, fraud, or hacktivist campaigns.",
+        "The products were exploited in criminal campaigns (for example, CISA KEV-marked known ransomware use), exploited in the wild with no attributed actor (Low confidence), or the sector is a named focus of current hacktivist campaigns.",
+        "A confirmed criminal or hacktivist breach, ransomware, extortion, hack-and-leak, or disruptive DDoS incident within the past five years, or a public report of criminals recruiting or attempting to recruit an insider.",
+        "Several such incidents, or a major extortion or hack-and-leak event with wide impact."
+      ],
+      "evidence": "CISA KEV, including its known-ransomware field; securities-regulator incident filings (US: SEC Form 8-K Items 1.05 and 8.01); breach notification portals; prosecutors' cases; hacktivist claims reported by reputable security firms or the press; credible press reporting."
+    },
+    {
+      "id": "PP",
+      "name": "Privileged Position",
+      "group": "LEV",
+      "level": "product",
+      "anchors": [
+        "Nothing runs in customer environments.",
+        "Runs in customer environments with ordinary user privileges.",
+        "Runs with elevated privileges on endpoints or servers, or manages customer credentials, including an AI agent that acts with a customer's credentials.",
+        "Holds administrative control over many customer assets: remote management, identity, security agents, firmware, network infrastructure, CI/CD, an automatic update channel, or an AI agent with administrative tools.",
+        "Is the control plane or root of trust for the whole customer estate (identity provider, code-signing or certificate authority, cloud control plane, chip or firmware root of trust) with automatic updates to customers."
+      ],
+      "evidence": "Product documentation (install privileges, update mechanism, management architecture) and public architecture descriptions."
+    },
+    {
+      "id": "RB",
+      "name": "Reach Breadth",
+      "group": "LEV",
+      "level": "product",
+      "anchors": [
+        "Fewer than 100 customer organizations or 10,000 users or devices.",
+        "100-1,000 organizations, or up to 1M users or devices.",
+        "1,000-10,000 organizations, or 1M-10M users or devices.",
+        "10,000-100,000 organizations, or 10M-100M users or devices, or present across several critical sectors.",
+        "More than 100,000 organizations or 100M users or devices, or ubiquitous in a critical sector."
+      ],
+      "evidence": "Customer counts in filings and marketing; app-store installs; internet-exposure counts passively viewed in public search engines (Shodan, Censys); market-share reports."
+    },
+    {
+      "id": "GF",
+      "name": "Geopolitical Footprint",
+      "group": "GEO",
+      "level": "company",
+      "anchors": [
+        "Operations, suppliers, and sales only in jurisdictions that are not of concern.",
+        "Minor sales or indirect supply-chain links to jurisdictions of concern.",
+        "Material sales into jurisdictions of concern, key suppliers in jurisdictions of concern, or key manufacturing in a region at elevated geopolitical risk.",
+        "R&D, manufacturing, or 10%+ of revenue tied to jurisdictions of concern; critical dependence on a region with elevated geopolitical risk; or staff, facilities, or data processing in a jurisdiction whose laws compel cooperation with intelligence services.",
+        "Major operations or 20%+ of revenue in jurisdictions of concern, and subject to competing government demands (for example, export rules versus market access)."
+      ],
+      "evidence": "Geographic revenue and facilities in filings; supplier disclosures; press on market-access disputes; national security and data laws in each operating country. Use the home-jurisdiction test to determine which jurisdictions are of concern."
+    },
+    {
+      "id": "OC",
+      "name": "Ownership and Capital",
+      "group": "GEO",
+      "level": "company",
+      "anchors": [
+        "No investment from jurisdictions of concern or from state-linked entities; ownership chain is transparent.",
+        "Diversified public ownership; minor foreign investment.",
+        "Notable investors from jurisdictions of concern; a prior foreign-investment screening review or action that did not involve a jurisdiction of concern or is more than five years old; or an ultimate beneficial owner that cannot be established from public sources (Low confidence).",
+        "Significant ownership, board seats, or state-linked funding from jurisdictions of concern, or a foreign government's strategic investment in the organization's technology.",
+        "Controlled or majority-owned by a state-linked entity in a jurisdiction of concern, or subject to a foreign-investment screening mitigation agreement or forced divestiture involving a jurisdiction of concern within the last five years."
+      ],
+      "evidence": "Ownership disclosures (proxy statements, 13D/13G filings), corporate registries up to the ultimate beneficial owner, funding announcements, foreign-investment screening decisions (for example, the Committee on Foreign Investment in the United States [CFIUS], the UK National Security and Investment Act, EU member-state screening), and sanctions and entity lists."
+    },
+    {
+      "id": "TT",
+      "name": "Technology Transfer and Partnerships",
+      "group": "GEO",
+      "level": "company",
+      "anchors": [
+        "No foreign technology partnerships.",
+        "Foreign sales, support and standard distribution agreements only.",
+        "Licensing, academic, research, or R&D collaborations abroad; R&D centers in jurisdictions that are not of concern; or technical assistance agreements or government-to-government defense sales with allied governments.",
+        "Joint ventures, R&D centers, licensing or technical assistance involving jurisdictions of concern or their state-linked entities, or sponsored research with institutions affiliated with their militaries.",
+        "Technology-transfer obligations to a state-linked entity of a jurisdiction of concern, or a pending acquisition or controlling investment by such an entity."
+      ],
+      "evidence": "Joint venture, licensing, and partnership announcements; R&D center locations; university partnership announcements; government arms-sales notices (for example, the Defense Security Cooperation Agency [DSCA] in the US); annual-report disclosures; NCSC due diligence indicators."
+    },
+    {
+      "id": "PV",
+      "name": "Profile and Symbolic Value",
+      "group": "VIS",
+      "level": "company",
+      "anchors": [
+        "Low public profile: rarely covered outside trade or local press.",
+        "Known within its sector: regular trade-press coverage and occasional national mention.",
+        "A widely known brand, regular national media coverage, or the subject of local public campaigns or protests.",
+        "A household name in its home jurisdiction or a major market, with sustained national or international coverage, or the subject of sustained public campaigns, boycotts, or a public dispute with a government.",
+        "A global icon or a national symbol, or publicly named or claimed as a target by hacktivist groups, or a past hack-and-leak, defacement, or DDoS campaign carried out for publicity."
+      ],
+      "evidence": "Volume of national and international news coverage over the last 12 months; published brand rankings; documented public campaigns, boycotts, or protests; public disputes with governments on record; hacktivist claims reported by reputable security firms or the press. Follower counts alone are not evidence. An official attribution of an attack to a state goes to ST, not PV.",
+      "explain": "Visibility raises the perceived value of an attack to extortionists (more reputational damage, so more pressure to pay), to hacktivists and ideological actors (attention), and to states preparing for disruption or influence operations (symbolic effect). It counts toward CTV and DTV only. Raters score observable attention, not whether a controversy is justified or which side is right."
+    },
+    {
+      "id": "EX",
+      "name": "Exposure by Design",
+      "group": "ACC",
+      "level": "product",
+      "anchors": [
+        "Not reachable from outside: internal, air-gapped, or proprietary, with no remote or third-party access paths.",
+        "Reachable only by known parties via restricted paths (VPN, private links, restricted premises), or only by the organization's own technicians.",
+        "Reachable by authenticated customers or partners over the internet (via a login portal or partner remote access), or installed where physical access is restricted: customer premises, fenced or guarded outdoor sites, or customer data centers.",
+        "Reachable by the general public (open sign-up web service or API, consumer app or device), installed where the public can physically reach it (indoors or outdoors), accessible to many third parties, or an AI agent that reads content from outside the organization (email, tickets, web pages, shared files).",
+        "An internet-facing edge, gateway, file-transfer, or remote-access product deployed at many customers (for example, VPN, firewall, SD-WAN, managed file transfer, remote management, internet-connected controllers), an AI agent that reads outside content at many customers, or physically accessible devices deployed in public at scale."
+      ],
+      "evidence": "Score how the crown jewel is designed to be deployed and reached, using product documentation, architecture descriptions, and deployment guides. For level 4, cite the product category and, where available, aggregate internet-scan counts for that product type from public search engines (Shodan, Censys) viewed passively. Score only crown jewels: a marketing website or a storefront hosted by a third party does not count. Never list an organization's own exposed hosts, addresses, or services, and never record vulnerabilities or missing controls; those belong in the risk assessment, not in CTVR.",
+      "explain": "Criminals and hacktivists weigh payoff against effort. A crown jewel that is reachable from the internet by many customers can be attacked at scale, so it draws mass-exploitation and extortion campaigns that an internal system of the same value does not. Exposure by Design comes from architecture: it does not change when a patch is applied; it is visible from outside, and it changes only when the design changes. That is why it counts as attractiveness, while open vulnerabilities and missing controls do not. It counts toward CTV only; testing showed it incorrectly changed espionage classes because states use exposed systems as a path to other targets, which PP and RB already cover."
+    }
+  ],
+  "subscores": {
+    "ETV": {
+      "name": "Espionage Target Value",
+      "method": "lens",
+      "weights": {
+        "TK": 0.15,
+        "XC": 0.12,
+        "NC": 0.14,
+        "IV": 0.14,
+        "PP": 0.12,
+        "ST": 0.1,
+        "GF": 0.07,
+        "TT": 0.06,
+        "RB": 0.04,
+        "IC": 0.03,
+        "OC": 0.03
+      },
+      "lenses": {
+        "TECH": {
+          "name": "Technology",
+          "factors": [
+            "TK",
+            "XC"
+          ]
+        },
+        "INTEL": {
+          "name": "Intelligence holdings",
+          "factors": [
+            "IV",
+            "ST"
+          ]
+        },
+        "CONSEQ": {
+          "name": "Consequence",
+          "factors": [
+            "NC",
+            "IC"
+          ]
+        },
+        "LEVER": {
+          "name": "Leverage",
+          "factors": [
+            "PP",
+            "RB"
+          ]
+        }
+      },
+      "lens_blend": {
+        "best": 0.6,
+        "base": 0.4
+      },
+      "note": "Geopolitical Exposure (GF, OC, TT) counts only in the weighted base: it makes an organization easier to reach, not more valuable."
+    },
+    "CTV": {
+      "name": "Criminal Target Value",
+      "method": "blend",
+      "weights": {
+        "MV": 0.18,
+        "DP": 0.17,
+        "CT": 0.12,
+        "UC": 0.12,
+        "PP": 0.1,
+        "RB": 0.08,
+        "IC": 0.08,
+        "PV": 0.07,
+        "EX": 0.08
+      },
+      "peak_factors": [
+        "MV",
+        "DP",
+        "CT",
+        "UC",
+        "PP",
+        "RB",
+        "IC",
+        "PV",
+        "EX"
+      ],
+      "note": "Peak is the single highest CTV factor, including PV and EX: one standout property, such as large payment flows, high notoriety or internet-facing deployment at many customers, attracts opportunists on its own."
+    },
+    "DTV": {
+      "name": "Disruption Target Value",
+      "method": "blend",
+      "weights": {
+        "NC": 0.28,
+        "DP": 0.23,
+        "IC": 0.14,
+        "PP": 0.09,
+        "RB": 0.09,
+        "ST": 0.09,
+        "PV": 0.08
+      },
+      "peak_factors": [
+        "NC",
+        "DP",
+        "PV"
+      ],
+      "blend": {
+        "base": 0.8,
+        "peak": 0.2
+      },
+      "note": "Peak counts National Consequence, Disruption Pressure, and Profile and Symbolic Value, so customer count alone can't push the score up. Lighter peak (0.2) than CTV so a single 4 doesn't make every regional operator Strategic."
+    }
+  },
+  "floors": [
+    {
+      "id": "EXP",
+      "name": "Export-control target",
+      "rule": "Attested: products are named in or classified under advanced-technology or country-specific export controls, or are on a military list (for example ITAR in the US), under the home jurisdiction's regime or a multilateral list it implements. A product class controlled by the regulation's own definition (for example launch vehicles under USML Category IV) may be attested at Medium confidence. An inside-out rating may attest it from the organization's own export classifications or licenses, naming the record without copying it.",
+      "auto": null,
+      "applies": {
+        "ETV": 7.0
+      }
+    },
+    {
+      "id": "DEF",
+      "name": "Defense or intelligence contractor",
+      "rule": "Attested: prime or major subcontractor on defense or intelligence programs, per public award data, or in an inside-out rating the organization's contract records.",
+      "auto": null,
+      "applies": {
+        "ETV": 6.0
+      }
+    },
+    {
+      "id": "SAV",
+      "name": "Documented state targeting",
+      "rule": "Automatic when ST >= 3: credible organization-specific evidence of state targeting means the organization is, by definition, a likely target of deliberate campaigns.",
+      "auto": {
+        "ST": 3
+      },
+      "applies": {
+        "ETV": 6.0
+      }
+    },
+    {
+      "id": "PRV",
+      "name": "Privileged channel at scale",
+      "rule": "Automatic when PP >= 3 and RB >= 2 (admin or update control over 1,000+ organizations or 1M+ devices).",
+      "auto": {
+        "PP": 3,
+        "RB": 2
+      },
+      "applies": {
+        "ETV": 6.0,
+        "CTV": 6.0,
+        "DTV": 6.0
+      }
+    },
+    {
+      "id": "CIS",
+      "name": "Critical-infrastructure chokepoint",
+      "rule": "Automatic when NC >= 3 and IC = 4. On a product, applies only when NC and IC are scored for that product rather than inherited.",
+      "auto": {
+        "NC": 3,
+        "IC": 4
+      },
+      "product_level_only": [
+        "NC",
+        "IC"
+      ],
+      "applies": {
+        "ETV": 6.0,
+        "CTV": 6.0,
+        "DTV": 6.0
+      }
+    },
+    {
+      "id": "LSF",
+      "name": "Life-safety at scale",
+      "rule": "Automatic when DP = 4 and UC >= 3.",
+      "auto": {
+        "DP": 4,
+        "UC": 3
+      },
+      "applies": {
+        "CTV": 6.0,
+        "DTV": 6.0
+      }
+    }
+  ],
+  "classes": [
+    {
+      "id": "A",
+      "name": "Strategic",
+      "min": 8.0,
+      "meaning": "A priority target for capable state services and organized crime. Expect persistent, well-resourced attempts, including insider recruitment and supply-chain attacks."
+    },
+    {
+      "id": "B",
+      "name": "High",
+      "min": 6.0,
+      "meaning": "A likely target of targeted campaigns as well as opportunistic ones."
+    },
+    {
+      "id": "C",
+      "name": "Elevated",
+      "min": 4.0,
+      "meaning": "Attractive to opportunistic criminals and hacktivists, and to state actors as a stepping stone or for a specific asset."
+    },
+    {
+      "id": "D",
+      "name": "Baseline",
+      "min": 0.0,
+      "meaning": "Mainly faces opportunistic, untargeted threats."
+    }
+  ],
+  "rerate_triggers": [
+    "A new export-control rule, sanction or entity-list action touching the organization or its technology",
+    "A merger, acquisition, major investment, active fundraising or a pending foreign acquisition offer",
+    "A publicly disclosed incident, indictment or government advisory naming the organization or a product",
+    "A product launch adding a privileged position or a new critical-infrastructure segment",
+    "General availability of a product that was rated before release",
+    "A design change that makes a crown jewel internet-facing, or deploys it at customers' network edge",
+    "Entering or leaving a market, joint venture or R&D site in a jurisdiction of concern",
+    "A major public contract award or addition to a government trusted-supplier list",
+    "A change to the home jurisdiction's sanctions, export-control groupings or foreign-adversary list (for US organizations, 15 CFR 791.4)"
+  ],
+  "attention_events": "Public contract awards, product launches, trusted-list additions, funding rounds, and becoming a major national news subject (sustained coverage over several days, such as a headline funding round, a public dispute with a government or a viral controversy) open a 90-day heightened-attention window: raise monitoring and briefing priority without changing the class.",
+  "home_jurisdiction": {
+    "explain": "Every rating is made from the point of view of the rated organization's home jurisdiction: the country where it is headquartered or, for a public body, the country it serves. The rater's own country does not matter, so raters in different countries reach the same answer. Record it in the vector as HJ:<ISO 3166 two-letter code>.",
+    "test_intro": "A jurisdiction is of concern for the rated organization if it meets any one of these three criteria. List every jurisdiction where the organization has revenue, facilities, staff, suppliers, investors or partners, and answer the three questions for each.",
+    "criteria": [
+      {
+        "id": "T",
+        "name": "Trade restrictions",
+        "question": "Does the home country restrict trade with this jurisdiction?",
+        "yes_if": "It appears on the home country's sanctions lists, in a restricted export-control country grouping, or its state entities appear on the home country's entity or end-user lists.",
+        "evidence": "The home country's sanctions and export-control publications.",
+        "confidence": "High"
+      },
+      {
+        "id": "C",
+        "name": "Documented state collection",
+        "question": "Has an official source attributed collection or theft against the home country or this sector to this jurisdiction's government?",
+        "yes_if": "A government advisory, indictment, court record or a security service's published report attributes espionage, theft or cyber operations against the home country or the organization's sector to that government.",
+        "evidence": "Government advisories, indictments and security-service annual reports (for example Germany's BfV, the UK's MI5 or the Netherlands' AIVD).",
+        "confidence": "Medium with one official source; High with two or more; press reports alone count only at Low."
+      },
+      {
+        "id": "L",
+        "name": "Compelled cooperation",
+        "question": "Does a law in this jurisdiction require organizations or people to assist intelligence work?",
+        "yes_if": "A statute obliges organizations or citizens to support, assist or cooperate with state intelligence work (for example China's 2017 National Intelligence Law).",
+        "evidence": "The statute itself, or an official or legal analysis of it.",
+        "confidence": "High"
+      }
+    ],
+    "decision": "Any yes makes the jurisdiction of concern. If no criterion is clearly met but one may be, score the lower anchor at Low confidence: the sensitivity check then shows whether that uncertainty could change the class.",
+    "report": "Report a table with one row per jurisdiction reviewed: jurisdiction, criteria met (T, C, L, the home jurisdiction's own list if a preset is used, or none), evidence and confidence.",
+    "allies_note": "Allies collect too (DCSA). Criterion C can make an allied jurisdiction of concern for a specific sector when an official source documents it, without labeling the whole country an adversary.",
+    "presets": {
+      "US": {
+        "name": "United States",
+        "list_name": "Foreign adversaries, 15 CFR 791.4",
+        "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-E/part-791/subpart-A/section-791.4",
+        "as_of": "2026-12-11",
+        "entries": [
+          "China, including Hong Kong and Macau",
+          "Cuba",
+          "Iran",
+          "North Korea",
+          "Russia",
+          "Venezuelan politician Nicolás Maduro (Maduro regime)"
+        ],
+        "use": "For US organizations this list is the default set of jurisdictions of concern. Confirm it is current on the assessment date. Add another jurisdiction only by applying the three-question test with cited evidence.",
+        "last_amended": "2024-12-06"
+      }
+    }
+  },
+  "rating_modes": [
+    {
+      "id": "outside-in",
+      "code": "O",
+      "name": "Outside-in",
+      "meaning": "Public evidence only, so anyone can recheck every score."
+    },
+    {
+      "id": "inside-out",
+      "code": "I",
+      "name": "Inside-out",
+      "meaning": "Some scores may rest on the organization's own records."
+    }
+  ],
+  "crown_jewel_rules": {
+    "systems_behind_products": "A build, signing, update or support system takes the highest PP among the products it serves, and RB for their combined reach. Count distinct customers. When only per-product figures are public, add them and mark RB Low confidence if the total falls into a band that the largest product alone does not. Score EX on how the system itself is reached.",
+    "unreleased_products": "Score TK on the technology and know-how as they stand. Score RB and EX on what is deployed now, and re-rate at general availability.",
+    "ai_agents": "Score EX on who can put content in front of the agent: closed or staff-only content 0 or 1, content from signed-in customers or partners 2, content from outside the organization 3, or 4 when it reads outside content at many customers. Score PP on what it can do: acting with a customer's credentials 2, administrative tools across many customer assets 3. Never record whether a particular agent can be manipulated."
+  }
+}

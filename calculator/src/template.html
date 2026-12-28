@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- CTVR calculator. Copyright 2026 Ogavi Holdings LLC. SPDX-License-Identifier: AGPL-3.0-or-later (commercial license available). Embedded model data: CC BY-SA 4.0. CTVR(TM) and Common Target Value Rating(TM) are trademarks of Ogavi Holdings LLC. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTVR Calculator</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBvbHlnb24gcG9pbnRzPSIyLjQsMTAgOS4yLDIgMjIuOCwyIDI5LjYsMTAiIGZpbGw9IiM3Qzk1RjIiLz48cG9seWdvbiBwb2ludHM9IjIuNCwxMCAyOS42LDEwIDE2LDMwIiBmaWxsPSIjMTI0MEUwIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAElBMVEX////f5vuvwPhaeuoTQOASQOBrQh15AAAEC0lEQVR42u2aXY7UMAzH7QzvJIF32nKBgRtwBCQ4LxyAO8weACaWeGbDQ5o06UfitJ0VQllptTOa9lfnbzuxPYtf4VE/Ahq6oRu6oRu6oRu6oRu6oRu6oRv6ZdCvShdYMv4lSrDk3yiUR9Go7h4nevjln4PDYUEsQLBOAajwRAA6iL7ThJMAOD3G3o6h7dNkG0r36z96pkNoAyZYiqPl4wosmINoGyxVYIM6KOHpGNqtWQZDyS8BnVoH0AYiSyWYoI4CS1AwW+SdCFOMIQBFoWjDonah785yXKIlWACA216009L7UYEFGNVBCU9QMlvkMzHkymjo6MeQOXvRt3F/AuUMNQDGLUH5feq+D+1XS9GmEcS2sWbVaBP+YjB0XIIMYpk96GCQ8+NII8DJi3lHinzkBT86qUexceGQKvR0nvh8pKCxSj/djwaKtn5L0MVxuQd9i/2JoODZPwcjL+biTxQiz/sxomHkxVz8iULk+fNK+sQzgCp7aQmdmOL8SCH7VSrwVvyJcuQ5fT3NUir1dvyJUnj4Jds4Xmzu6ip0oqhZbHgbaHzhqbutpdB/XgTjPAtQWlp/EwpNbhH859vsqs/4IxQNX+Dn9/Tjt5/4guhMKbxS/vYVWouuyl9djRv7Gqt1VYTobKATR48ttLjOUzmyehYgl64urvXcThW1GozI46OjWmzR032oRON1sWNHrUaih6xNdM0Nvb56D9GSaXU9Grv0IPDNki+jinpkdr5hPWfmGTPs2FSF5CiN3Q50ctOm1RkDMkfBsJXpxNIjh44NmjI9zfOMHjl0clvI9DTPcw7JnY3DWqZL4MVHHh2bRKu65/TIotMb16zOBmi2WBhWMj3J82F3HRIZZdbq6aweeXR0q+/UUUay5xM2Xz0lC5bJiVDUo4CezLITmnh6FNDTzXYlDgsbWKGcHOaZHuf5cKhSjQ1Ts+O7oEcJPd1Ofs5nuRt6qb5+v1A4oD8eLN2jVWOa58UhMxu9EORyFA1v1pq7XNHER3uzrZ8EE/dULqN7WJtfn4H2FZr1aGLqwUCP7YRNo5DRkghuvegyPeS5PqUl1WtfQ/SnoMe1E+AU1pwWTbAraIrzXJ/Uo+sp0yVfDxbarT62mtWyCnZPYZzVht2NsNDaZ7rP8/40tF+/xJoWXrC7LOvQxO7OeGjN7Od2oEUXW80caQh232kJlBt56lPHWtplusvz/lR0rAF3xCP4nbi3Wp8859PTdwX9yWhxdX262Rza7J9Oanem0+bQ5giaW39Uo/Hqvk26yPPHtbomySvRrwEA6BFofEcA9rd8xPx6IAA7wCPQAgCgewgaVweI5wz0u7rL27/5HEFbehgaZdO6oRu6oRu6oRu6oRu6oRu6oRv6X0T/BaHXLzMeuH7jAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: exact, calm engineering instrument; IDEA: a datasheet rating card like a CVSS calculator
+   PICTURE: the live result (class letter, two score meters, vector) large beside the factor sheet
+   COLOUR and TYPE: cobalt title strip, white panels, black ink, pale cobalt zones; Space Grotesk + Inter
+   LAYOUT: strip, then two columns (sticky result | factor sheet); stacks below 900px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#0a0d18);--panel:light-dark(#fff,#121829);--ink:light-dark(#0b0f1a,#e8ecf8);--soft:light-dark(#4a5168,#a3abc4);--line:light-dark(#d9deee,#262f49);--zone:light-dark(#eef2ff,#17203a);--cobalt:#1240e0;--cob2:light-dark(#1240e0,#7d9bff);--a:#c42b1c;--b:#d9730d;--c:#b58b00;--d:#3a7d44}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cob2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.strip{background:var(--cobalt);color:#fff;padding:18px max(5vw,16px)}
+.strip h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:700;text-wrap:balance}
+.strip p{margin:6px 0 0;max-width:70ch;color:#dfe6ff;font-size:15px}
+.strip .bar1{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:0 0 16px}
+.strip .home{display:block;line-height:0}.strip .logo{display:block}
+.strip .home:focus-visible,.strip nav a:focus-visible{outline-color:#fff}
+.strip nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.strip nav a{color:#fff;text-underline-offset:3px}
+</style>
+<header class="strip">
+  <div class="bar1"><a class="home" href="https://ctvr.org" aria-label="CTVR home"><svg class="logo" viewBox="0 0 297.7 100" width="107" height="36" role="img" aria-label="CTVR"><title>CTVR</title><defs><mask id="ctvr-cut" maskUnits="userSpaceOnUse" x="-1" y="-1" width="99.1" height="102"><rect x="-1" y="-1" width="99.1" height="102" fill="#fff"/><polyline points="24.3,0 35.7,28.6 48.6,0 61.4,28.6 72.9,0" fill="none" stroke="#000" stroke-width="4.9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="35.7,28.6 48.6,100 61.4,28.6" fill="none" stroke="#000" stroke-width="4.9" stroke-linejoin="round" stroke-linecap="round"/><line x1="0" y1="28.6" x2="97.1" y2="28.6" stroke="#000" stroke-width="4.9"/></mask></defs><g mask="url(#ctvr-cut)"><polygon points="0,28.6 24.3,0 72.9,0 97.1,28.6" fill="#AFC0F8"/><polygon points="0,28.6 97.1,28.6 48.6,100" fill="#FFFFFF"/></g><path d="M140.9 79.6Q131.6 79.6 126.1 74.4Q120.7 69.2 120.7 59.6V47.6Q120.7 37.9 126.1 32.7Q131.6 27.6 140.9 27.6Q150.1 27.6 155.1 32.6Q160.1 37.6 160.1 46.4V46.9H150.9V46.1Q150.9 41.7 148.4 38.9Q145.9 36 140.9 36Q135.9 36 133 39.1Q130.1 42.1 130.1 47.4V59.7Q130.1 64.9 133 68Q135.9 71.1 140.9 71.1Q145.9 71.1 148.4 68.2Q150.9 65.4 150.9 61V59.7H160.1V60.7Q160.1 69.5 155.1 74.5Q150.1 79.6 140.9 79.6Z M179.9 78.6V37.1H165.3V28.6H203.9V37.1H189.3V78.6Z M221 78.6 208.3 28.6H218L228.6 72.5H229.6L240.1 28.6H249.9L237.1 78.6Z M257.3 78.6V28.6H279Q283.7 28.6 287.2 30.2Q290.7 31.9 292.6 34.9Q294.6 37.9 294.6 41.9V42.8Q294.6 47.3 292.4 50.1Q290.3 52.9 287.1 54.1V55.4Q290 55.6 291.6 57.4Q293.1 59.2 293.1 62.2V78.6H283.7V63.6Q283.7 61.9 282.8 60.8Q281.9 59.7 279.9 59.7H266.7V78.6ZM266.7 51.1H278Q281.4 51.1 283.2 49.3Q285.1 47.5 285.1 44.5V43.8Q285.1 40.8 283.3 39Q281.4 37.1 278 37.1H266.7Z" fill="#FFFFFF"/></svg></a>
+  <nav aria-label="CTVR"><a href="https://ctvr.org">ctvr.org</a><a href="https://docs.ctvr.org">Method documentation</a><a href="https://docs.ctvr.org/reference/comment-and-contribute">Comment</a><a href="https://github.com/Ogavi-Cyber/ctvr">Source code</a></nav></div>
+  <h1>Common Target Value Rating (CTVR) calculator</h1>
+  <p>An open method for rating how valuable an organization and its products are to adversaries: foreign intelligence services, criminals and hacktivists, and state actors preparing disruption. Score <span id="nf"></span> factors from observable evidence. Method v<span id="ver"></span>, public draft.</p>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:24px max(5vw,16px) 48px;max-width:1240px;margin:0 auto}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.result{position:sticky;top:16px;align-self:start}
+@media(max-width:900px){.result{position:static}}
+.cls{display:flex;gap:16px;align-items:center}
+.letter{font:700 88px/1 "Space Grotesk",sans-serif;width:112px;height:112px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none;transition:background .3s}
+.clsname{font:600 24px/1.1 "Space Grotesk",sans-serif;margin:0}
+.meaning{margin:4px 0 0;color:var(--soft);font-size:15px}
+.meter{margin-top:18px}
+.meter .top{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.meter .top b{font:600 22px/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.bar{position:relative;height:14px;background:var(--zone);border-radius:7px;margin-top:6px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--cob2);border-radius:7px;transition:width .3s}
+.bar s{position:absolute;top:0;bottom:0;background:var(--cob2);opacity:.25;text-decoration:none}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--soft);margin-top:2px}.ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--zone);border:1px solid var(--line)}
+.vec{margin-top:16px;padding:10px 12px;background:var(--zone);border-radius:8px;font:500 14px/1.45 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500}
+.btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.paste{flex:1 1 220px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:16px}
+.msg{font-size:14px;color:var(--soft);min-height:1.4em;margin:6px 0 0}
+.note{font-size:13px;color:var(--soft);margin:14px 0 0}
+.drv{margin:14px 0 0;font-size:15px}.drv b{font-weight:600}
+.sens{margin:8px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--zone)}
+details.cmp{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}details.cmp summary{cursor:pointer;font-weight:600;min-height:32px}
+.ctab{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.ctab th,.ctab td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}.ctab td.n{text-align:right;font-variant-numeric:tabular-nums}.ctab tr.gap td{color:var(--a);font-weight:600}
+.etype{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px}.etype label{font-weight:600}
+.enote{margin:6px 0 0;font-size:14px;color:var(--cob2)}
+.intro{margin:0 0 16px}
+.hjnote{margin:-10px 0 18px}.hjcode{flex:0 0 130px;text-transform:uppercase}
+.linkbtn{background:none;border:0;padding:6px 0 0;min-height:32px;color:var(--cob2);text-decoration:underline;cursor:pointer;font-size:14px}
+dialog.help{max-width:min(720px,92vw);width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:0}
+dialog.help::backdrop{background:rgb(10 13 24 / .55)}
+.helphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.helphead h2{margin:0;font-size:20px}
+.helpbody{padding:4px 20px 20px;font-size:15px}.helpbody h3{font-size:17px;margin:16px 0 6px}.helpbody ul{margin:6px 0;padding-left:20px}
+.soft{color:var(--soft)}.crit th{vertical-align:top;font:700 18px "Space Grotesk",sans-serif;width:32px}.crit td{padding:8px 6px}
+</style>
+<main class="wrap">
+<section class="panel result" aria-live="polite">
+  <div class="cls"><div class="letter" id="letter">–</div><div><p class="clsname" id="clsname"></p><p class="meaning" id="meaning"></p></div></div>
+  <div id="meters"></div>
+  <p class="drv" id="drv"></p>
+  <p class="sens" id="sens"></p>
+  <div class="chips" id="chips"></div>
+  <div class="vec" id="vec"></div>
+  <div class="row"><button class="btn pri" id="copy" type="button">Copy vector</button><button class="btn" id="reset" type="button">Clear all</button></div>
+  <form class="row" id="pform"><input class="paste" id="paste" placeholder="Paste a vector to load it" aria-label="Vector string to load"><button class="btn" type="submit">Load</button></form>
+  <p class="msg" id="msg"></p>
+  <label class="note" for="preset">Calibration cases (fictional examples)</label>
+  <div class="row"><select class="paste" id="preset"><option value="">Load a calibration case…</option></select></div>
+  <details class="cmp"><summary>Compare with a second rater</summary>
+    <form class="row" id="cform"><input class="paste" id="cvec" placeholder="Second rater's vector" aria-label="Second rater's vector"><button class="btn" type="submit">Compare</button></form>
+    <div id="cout"></div>
+  </details>
+  <p class="note">X means the evidence can't settle the factor. It counts as 2, and the range shown scores it at 0 and at 4. Ratings describe target value, including how reachable a product is by design (EX), never security weaknesses such as open vulnerabilities. Official CTVR method material comes only from ctvr.org; the full method is at <a href="https://docs.ctvr.org">docs.ctvr.org</a>.<br>© 2026 Ogavi Holdings LLC. Method: CC BY-SA 4.0. Calculator code: AGPL-3.0-or-later or commercial license; <a href="https://github.com/Ogavi-Cyber/ctvr/tree/main/calculator">source code</a>. CTVR™ and Common Target Value Rating™ are trademarks of Ogavi Holdings LLC; ratings you make here are yours, but please don't describe them as official or certified.</p>
+</section>
+
+<style>
+.sheet h2{font-size:20px;margin:0 0 2px}
+.sheet .q{margin:0 0 10px;color:var(--soft);font-size:15px}
+.grp+.grp{margin-top:26px}
+.fac{border-top:1px solid var(--line);padding:12px 0}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fn{font-weight:600}.fn small{font-weight:400;color:var(--soft);font-size:13px;margin-left:6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.seg button{width:44px;height:44px;border:0;border-left:1px solid var(--line);background:var(--panel);cursor:pointer;font:600 16px "Space Grotesk",sans-serif}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--cobalt);color:#fff}
+.anc{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.att{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.att input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--cobalt)}
+@media(max-width:520px){.seg button{width:40px}}
+</style>
+<section class="panel sheet" id="sheet"></section>
+</main>
+<dialog class="help" id="help" aria-labelledby="helptitle"><div class="helphead"><h2 id="helptitle">Which jurisdictions are of concern?</h2><button class="btn" id="helpclose" type="button">Close</button></div><div class="helpbody" id="helpbody"></div></dialog>
+
+<script>
+{
+__JS__
+}
+</script>
+</body>
+</html>

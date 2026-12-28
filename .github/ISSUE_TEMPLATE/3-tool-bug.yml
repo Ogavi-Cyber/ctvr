@@ -1,0 +1,55 @@
+name: Tool bug
+description: Report a wrong result or a fault in the calculator, scorer or Crown Jewel Worksheet.
+title: "[Bug] "
+labels: ["tool-bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security flaws go to [private reporting](https://github.com/Ogavi-Cyber/ctvr/security/advisories/new), not here.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - Calculator
+        - Scorer
+        - Crown Jewel Worksheet
+        - Docs or website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The tool or method version shown in the tool.
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The vector or factor scores you used. Don't include anything that identifies a real organization.
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, spreadsheet app or Python version, and operating system.
+  - type: input
+    id: ai-tools
+    attributes:
+      label: AI tools used
+      description: If an AI tool drafted or changed what you submit, name the tool and say what it did. Leave this blank if you used none.
+      placeholder: "Tool name, and what it did"
+  - type: checkboxes
+    id: cla
+    attributes:
+      label: Before you submit
+      options:
+        - label: I agree that what I submit is a Contribution under the [CTVR Contributor License Agreement](https://github.com/Ogavi-Cyber/ctvr/blob/main/CLA.md), version 1.0.
+          required: true

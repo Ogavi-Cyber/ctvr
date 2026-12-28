@@ -1,0 +1,177 @@
+{
+  "_notice": "Template dedicated to the public domain under CC0 1.0 by Ogavi Holdings LLC. Ratings made with it belong to whoever makes them. CTVR(TM) is a trademark of Ogavi Holdings LLC.",
+  "ctvr_version": "0.6",
+  "entity": {
+    "name": "Example: Northwind Remote Tools (fictional)",
+    "type": "company",
+    "home_jurisdiction": "US"
+  },
+  "assessed": "2026-12-03",
+  "rater": "Example rater",
+  "mode": "outside-in",
+  "scope_note": "Fictional 40-person vendor of remote monitoring and management (RMM) software for managed service providers. Used to show the format.",
+  "factors": {
+    "NC": {
+      "score": 2,
+      "confidence": "M",
+      "rationale": "MSP customers serve local government and clinics.",
+      "evidence": [
+        {
+          "claim": "Customer stories include a county government and a clinic network",
+          "source": "Vendor case studies page",
+          "url": "",
+          "date": ""
+        }
+      ]
+    },
+    "IC": {
+      "score": 2,
+      "confidence": "M",
+      "rationale": "Top-five RMM for small MSPs; switching takes months.",
+      "evidence": []
+    },
+    "ST": {
+      "score": 2,
+      "confidence": "H",
+      "rationale": "RMM products named in a joint advisory on state-actor abuse of remote tools.",
+      "evidence": []
+    },
+    "MV": {
+      "score": 1,
+      "confidence": "M",
+      "rationale": "Estimated revenue $15M.",
+      "evidence": []
+    },
+    "DP": {
+      "score": 2,
+      "confidence": "M",
+      "rationale": "SaaS; customers' MSPs lose remote control while down.",
+      "evidence": []
+    },
+    "CT": {
+      "score": 2,
+      "confidence": "H",
+      "rationale": "Older version listed in CISA KEV with known ransomware use.",
+      "evidence": []
+    },
+    "XC": {
+      "score": 1,
+      "confidence": "M",
+      "rationale": "Mass-market encryption only.",
+      "evidence": []
+    },
+    "GF": {
+      "score": 0,
+      "confidence": "H",
+      "rationale": "US and EU operations only.",
+      "evidence": []
+    },
+    "OC": {
+      "score": 0,
+      "confidence": "M",
+      "rationale": "Founder and US venture ownership.",
+      "evidence": []
+    },
+    "TT": {
+      "score": 0,
+      "confidence": "M",
+      "rationale": "No foreign technology partnerships found.",
+      "evidence": []
+    },
+    "PV": {
+      "score": 0,
+      "confidence": "M",
+      "rationale": "Fictional: little public profile outside its customer base; no campaigns or hacktivist claims.",
+      "evidence": []
+    }
+  },
+  "attested_floors": [],
+  "products": [
+    {
+      "name": "Northwind RMM Agent and Console",
+      "factors": {
+        "UC": {
+          "score": 1,
+          "confidence": "M",
+          "rationale": "Handles device inventory, little personal data."
+        },
+        "TK": {
+          "score": 1,
+          "confidence": "H",
+          "rationale": "Commodity management technology."
+        },
+        "IV": {
+          "score": 2,
+          "confidence": "M",
+          "rationale": "Console holds credentials and inventories of many customer networks."
+        },
+        "PP": {
+          "score": 4,
+          "confidence": "H",
+          "rationale": "SYSTEM-level agent with automatic updates and remote script execution across all managed endpoints."
+        },
+        "RB": {
+          "score": 3,
+          "confidence": "M",
+          "rationale": "About 2,500 MSPs managing an estimated 15M endpoints."
+        },
+        "EX": {
+          "score": 4,
+          "confidence": "M",
+          "rationale": "Remote-management agent and internet-facing console deployed at about 2,500 MSPs (remote-access product at many customers)."
+        }
+      }
+    },
+    {
+      "name": "Northwind Billing Portal",
+      "factors": {
+        "UC": {
+          "score": 2,
+          "confidence": "M",
+          "rationale": "Billing contacts and payment tokens for 2,500 MSPs."
+        },
+        "TK": {
+          "score": 0,
+          "confidence": "H",
+          "rationale": "Commodity web app."
+        },
+        "IV": {
+          "score": 1,
+          "confidence": "M",
+          "rationale": "Business contact data."
+        },
+        "PP": {
+          "score": 0,
+          "confidence": "H",
+          "rationale": "Hosted portal; nothing runs at customers."
+        },
+        "RB": {
+          "score": 2,
+          "confidence": "M",
+          "rationale": "2,500 customer organizations."
+        },
+        "EX": {
+          "score": 2,
+          "confidence": "H",
+          "rationale": "Customer login portal; reachable by authenticated customers only."
+        }
+      }
+    }
+  ],
+  "rater_relationship": "none",
+  "recent_events": [
+    {
+      "event": "Announced a state government contract",
+      "date": "2026-11-10"
+    }
+  ],
+  "crown_jewels": [
+    "Agent update and code-signing pipeline",
+    "Console credentials vault"
+  ],
+  "likely_approaches": [
+    "Exploitation of cyber operations against the update pipeline",
+    "Exploitation of business activities: partnership and reseller requests"
+  ],
+  "jurisdictions": []
+}

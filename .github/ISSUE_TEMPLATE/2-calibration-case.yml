@@ -1,0 +1,60 @@
+name: Calibration case
+description: Share an anonymized case from a real rating that tests where the method puts an organization.
+title: "[Case] "
+labels: ["calibration-case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the organization without naming it or giving details that identify it.
+  - type: textarea
+    id: profile
+    attributes:
+      label: The organization, anonymized
+      description: Entity type, rough size, sector, home jurisdiction, and the products or crown jewels rated.
+    validations:
+      required: true
+  - type: textarea
+    id: scores
+    attributes:
+      label: Factor scores or vector
+      description: Paste the vector, or list the factor scores with their confidence.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected class and why
+      description: The class you'd expect, and the reasoning or evidence behind that expectation.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What the method gives
+      description: The class and scores the calculator or scorer produces, and where you think the gap comes from.
+  - type: dropdown
+    id: raters
+    attributes:
+      label: How many independent raters scored it?
+      options:
+        - One
+        - Two or more
+    validations:
+      required: true
+  - type: input
+    id: ai-tools
+    attributes:
+      label: AI tools used
+      description: If an AI tool drafted or changed what you submit, name the tool and say what it did. Leave this blank if you used none.
+      placeholder: "Tool name, and what it did"
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you submit
+      options:
+        - label: The case doesn't identify the organization and holds no personal data or security weaknesses.
+          required: true
+        - label: I agree that what I submit is a Contribution under the [CTVR Contributor License Agreement](https://github.com/Ogavi-Cyber/ctvr/blob/main/CLA.md), version 1.0.
+          required: true

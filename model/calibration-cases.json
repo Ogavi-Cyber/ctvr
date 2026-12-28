@@ -1,0 +1,176 @@
+[
+  {
+    "name": "Frontier AI-chip leader",
+    "vector": "CTVR:0.6/NC:4/IC:4/UC:1/TK:4/XC:4/IV:2/ST:3/MV:4/DP:2/CT:3/PP:3/RB:4/GF:3/OC:1/TT:3/PV:4/EX:3/AF:EXP/HJ:US/RM:O",
+    "expected_class": "A",
+    "ex_note": "EX 3: consumer GPUs and drivers on millions of general-access devices"
+  },
+  {
+    "name": "Global collaboration SaaS",
+    "vector": "CTVR:0.6/NC:3/IC:3/UC:3/TK:2/XC:1/IV:4/ST:4/MV:4/DP:3/CT:3/PP:3/RB:4/GF:1/OC:0/TT:2/PV:3/EX:3/HJ:US/RM:O",
+    "expected_class": "A",
+    "ex_note": "EX 3: public sign-up service used by 100M+ people"
+  },
+  {
+    "name": "Regional hospital system",
+    "vector": "CTVR:0.6/NC:2/IC:1/UC:4/TK:0/XC:0/IV:3/ST:1/MV:2/DP:4/CT:2/PP:0/RB:1/GF:0/OC:0/TT:0/PV:2/EX:3/ET:N/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 3: patient portal, networked medical devices, many vendors with remote access"
+  },
+  {
+    "name": "Consumer genomics company",
+    "vector": "CTVR:0.6/NC:1/IC:2/UC:4/TK:2/XC:1/IV:4/ST:2/MV:2/DP:1/CT:3/PP:0/RB:3/GF:1/OC:1/TT:1/PV:3/EX:3/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 3: consumer accounts with open sign-up"
+  },
+  {
+    "name": "40-person RMM vendor",
+    "vector": "CTVR:0.6/NC:2/IC:2/UC:1/TK:1/XC:1/IV:2/ST:2/MV:1/DP:2/CT:2/PP:4/RB:3/GF:0/OC:0/TT:0/PV:0/EX:4/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 4: remote-management agent and internet-facing console at 2,500 MSPs"
+  },
+  {
+    "name": "Photonics lab, ITAR work",
+    "vector": "CTVR:0.6/NC:2/IC:1/UC:0/TK:3/XC:3/IV:1/ST:2/MV:0/DP:1/CT:0/PP:0/RB:0/GF:1/OC:0/TT:1/PV:0/EX:1/AF:EXP/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 1: restricted lab networks"
+  },
+  {
+    "name": "Photonics lab, no controlled items",
+    "vector": "CTVR:0.6/NC:2/IC:1/UC:0/TK:3/XC:2/IV:1/ST:2/MV:0/DP:1/CT:0/PP:0/RB:0/GF:1/OC:0/TT:1/PV:0/EX:1/HJ:US/RM:O",
+    "expected_class": "C",
+    "ex_note": "EX 1: restricted lab networks"
+  },
+  {
+    "name": "Regional bakery chain",
+    "vector": "CTVR:0.6/NC:0/IC:0/UC:1/TK:0/XC:0/IV:0/ST:0/MV:1/DP:2/CT:1/PP:0/RB:0/GF:0/OC:0/TT:0/PV:1/EX:2/HJ:US/RM:O",
+    "expected_class": "D",
+    "ex_note": "EX 2: online ordering and payment terminals"
+  },
+  {
+    "name": "Regional water utility",
+    "vector": "CTVR:0.6/NC:3/IC:3/UC:3/TK:0/XC:0/IV:1/ST:2/MV:1/DP:4/CT:2/PP:0/RB:1/GF:0/OC:0/TT:0/PV:1/EX:3/ET:P/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 3: unstaffed pump and lift stations the public can reach, and many contractors with remote access"
+  },
+  {
+    "name": "Mid-size port operator",
+    "vector": "CTVR:0.6/NC:3/IC:3/UC:1/TK:1/XC:1/IV:2/ST:2/MV:2/DP:4/CT:2/PP:1/RB:2/GF:1/OC:1/TT:1/PV:1/EX:3/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 3: terminal OT, many third parties with access"
+  },
+  {
+    "name": "Seed-genetics firm",
+    "vector": "CTVR:0.6/NC:2/IC:3/UC:0/TK:3/XC:0/IV:1/ST:3/MV:2/DP:2/CT:1/PP:0/RB:1/GF:2/OC:0/TT:2/PV:1/EX:2/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 2: field trial sites; research systems internal"
+  },
+  {
+    "name": "15-person defense consultancy",
+    "vector": "CTVR:0.6/NC:2/IC:1/UC:2/TK:0/XC:2/IV:4/ST:2/MV:0/DP:1/CT:1/PP:1/RB:0/GF:0/OC:0/TT:0/PV:0/EX:2/HJ:US/RM:O",
+    "expected_class": "C",
+    "ex_note": "EX 2: email and VPN"
+  },
+  {
+    "name": "University defense research lab",
+    "vector": "CTVR:0.6/NC:2/IC:1/UC:2/TK:3/XC:3/IV:2/ST:2/MV:2/DP:1/CT:2/PP:1/RB:2/GF:1/OC:0/TT:3/PV:2/EX:3/ET:A/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 3: open campus network, thousands of users"
+  },
+  {
+    "name": "Small advocacy nonprofit under sustained campaigns",
+    "vector": "CTVR:0.6/NC:0/IC:0/UC:2/TK:0/XC:0/IV:2/ST:1/MV:1/DP:1/CT:1/PP:0/RB:1/GF:0/OC:0/TT:0/PV:3/EX:2/ET:N/HJ:US/RM:O",
+    "expected_class": "C",
+    "note": "Fictional 25-person advocacy nonprofit that is the subject of sustained public campaigns (PV 3); little money or technology of value, but a magnet for hacktivists and doxxing.",
+    "ex_note": "EX 2: public website and donation portal"
+  },
+  {
+    "name": "National news outlet",
+    "vector": "CTVR:0.6/NC:1/IC:1/UC:2/TK:0/XC:0/IV:2/ST:2/MV:2/DP:2/CT:2/PP:0/RB:3/GF:1/OC:0/TT:0/PV:4/EX:3/HJ:US/RM:O",
+    "expected_class": "B",
+    "note": "Fictional national news organization, a household name named by hacktivist groups (PV 4); sources and unpublished reporting attract states too.",
+    "ex_note": "EX 3: high-traffic public website and apps"
+  },
+  {
+    "name": "County election office",
+    "vector": "CTVR:0.6/NC:3/IC:1/UC:2/TK:0/XC:0/IV:2/ST:2/MV:1/DP:3/CT:1/PP:0/RB:2/GF:0/OC:0/TT:0/PV:3/EX:3/ET:P/HJ:US/RM:O",
+    "expected_class": "B",
+    "note": "Fictional county election office (public body) running election infrastructure; national symbol of democratic process (PV 3).",
+    "ex_note": "EX 3: public voter sites, equipment at polling places"
+  },
+  {
+    "name": "Viral 30-person consumer app",
+    "vector": "CTVR:0.6/NC:0/IC:0/UC:2/TK:1/XC:0/IV:2/ST:0/MV:1/DP:2/CT:1/PP:0/RB:2/GF:0/OC:0/TT:0/PV:3/EX:3/HJ:US/RM:O",
+    "expected_class": "C",
+    "note": "Fictional consumer app that went viral (PV 3); small revenue and reach, but notoriety attracts extortion.",
+    "ex_note": "EX 3: public consumer app"
+  },
+  {
+    "name": "Mid-market file-transfer product, internal deployment only",
+    "vector": "CTVR:0.6/NC:2/IC:2/UC:2/TK:1/XC:1/IV:2/ST:2/MV:2/DP:2/CT:2/PP:2/RB:2/GF:0/OC:0/TT:0/PV:1/EX:1/HJ:US/RM:O",
+    "expected_class": "C",
+    "note": "Fictional matched pair: same value profile at exposure level 1 and level 4, set on a class line to test EX (added in v0.5).",
+    "ex_note": "EX 1"
+  },
+  {
+    "name": "Mid-market file-transfer product, internet-facing at many customers",
+    "vector": "CTVR:0.6/NC:2/IC:2/UC:2/TK:1/XC:1/IV:2/ST:2/MV:2/DP:2/CT:2/PP:2/RB:2/GF:0/OC:0/TT:0/PV:1/EX:4/HJ:US/RM:O",
+    "expected_class": "B",
+    "note": "Fictional matched pair: same value profile at exposure level 1 and level 4, set on a class line to test EX (added in v0.5).",
+    "ex_note": "EX 4"
+  },
+  {
+    "name": "Small-clinic practice software, installed on clinic networks",
+    "vector": "CTVR:0.6/NC:1/IC:1/UC:3/TK:0/XC:0/IV:2/ST:1/MV:1/DP:2/CT:2/PP:1/RB:2/GF:0/OC:0/TT:0/PV:0/EX:1/HJ:US/RM:O",
+    "expected_class": "C",
+    "note": "Fictional matched pair: same value profile at exposure level 1 and level 4, set on a class line to test EX (added in v0.5).",
+    "ex_note": "EX 1"
+  },
+  {
+    "name": "Small-clinic practice software, internet-facing remote access at many clinics",
+    "vector": "CTVR:0.6/NC:1/IC:1/UC:3/TK:0/XC:0/IV:2/ST:1/MV:1/DP:2/CT:2/PP:1/RB:2/GF:0/OC:0/TT:0/PV:0/EX:4/HJ:US/RM:O",
+    "expected_class": "B",
+    "note": "Fictional matched pair: same value profile at exposure level 1 and level 4, set on a class line to test EX (added in v0.5).",
+    "ex_note": "EX 4"
+  },
+  {
+    "name": "Building-automation controllers, isolated building networks",
+    "vector": "CTVR:0.6/NC:2/IC:2/UC:1/TK:1/XC:0/IV:1/ST:2/MV:2/DP:3/CT:1/PP:2/RB:2/GF:1/OC:0/TT:1/PV:0/EX:1/HJ:US/RM:O",
+    "expected_class": "C",
+    "note": "Fictional matched pair: same value profile at exposure level 1 and level 4, set on a class line to test EX (added in v0.5).",
+    "ex_note": "EX 1"
+  },
+  {
+    "name": "Building-automation controllers, internet-connected at many sites",
+    "vector": "CTVR:0.6/NC:2/IC:2/UC:1/TK:1/XC:0/IV:1/ST:2/MV:2/DP:3/CT:1/PP:2/RB:2/GF:1/OC:0/TT:1/PV:0/EX:4/HJ:US/RM:O",
+    "expected_class": "B",
+    "note": "Fictional matched pair: same value profile at exposure level 1 and level 4, set on a class line to test EX (added in v0.5).",
+    "ex_note": "EX 4"
+  },
+  {
+    "name": "Point-of-sale vendor, back-office installs",
+    "vector": "CTVR:0.6/NC:0/IC:0/UC:2/TK:0/XC:0/IV:1/ST:0/MV:1/DP:2/CT:1/PP:0/RB:1/GF:0/OC:0/TT:0/PV:1/EX:1/HJ:US/RM:O",
+    "expected_class": "D",
+    "note": "Fictional matched pair: same value profile at exposure level 1 and level 4, set on a class line to test EX (added in v0.5).",
+    "ex_note": "EX 1"
+  },
+  {
+    "name": "Point-of-sale vendor, cloud-connected terminals at many merchants",
+    "vector": "CTVR:0.6/NC:0/IC:0/UC:2/TK:0/XC:0/IV:1/ST:0/MV:1/DP:2/CT:1/PP:0/RB:1/GF:0/OC:0/TT:0/PV:1/EX:4/HJ:US/RM:O",
+    "expected_class": "C",
+    "note": "Fictional matched pair: same value profile at exposure level 1 and level 4, set on a class line to test EX (added in v0.5).",
+    "ex_note": "EX 4"
+  },
+  {
+    "name": "AI support agent acting with customer credentials at about 2,000 companies, staff-only content",
+    "vector": "CTVR:0.6/NC:1/IC:1/UC:2/TK:2/XC:1/IV:2/ST:2/MV:1/DP:2/CT:1/PP:2/RB:2/GF:0/OC:0/TT:1/PV:1/EX:1/HJ:US/RM:O",
+    "expected_class": "C",
+    "ex_note": "EX 1: only the customer's own staff can give it content"
+  },
+  {
+    "name": "AI support agent acting with customer credentials at about 2,000 companies, reads incoming email and web content",
+    "vector": "CTVR:0.6/NC:1/IC:1/UC:2/TK:2/XC:1/IV:2/ST:2/MV:1/DP:2/CT:1/PP:2/RB:2/GF:0/OC:0/TT:1/PV:1/EX:4/HJ:US/RM:O",
+    "expected_class": "B",
+    "ex_note": "EX 4: anyone who can email a customer can put content in front of it, at many customers"
+  }
+]

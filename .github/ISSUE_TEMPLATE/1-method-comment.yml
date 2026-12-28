@@ -1,0 +1,51 @@
+name: Method comment
+description: Point out a problem or propose a change to the CTVR method.
+title: "[Method] "
+labels: ["method-comment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for commenting. Please don't rate or score named organizations, post personal data, or describe security weaknesses in anyone's products. See [Comment and contribute](https://docs.ctvr.org/reference/comment-and-contribute).
+  - type: input
+    id: section
+    attributes:
+      label: Section, factor or level
+      description: For example "XC level 3" or "Floors, DEF".
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+      description: Describe the problem and what you'd change. Replacement wording is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why
+      description: Cite a source, or describe an anonymized case where the current wording gives the wrong result. For weights, anchors or factors, say which worked examples would move and why the result would be closer to expert judgment.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The method version you're commenting on.
+      placeholder: "0.6"
+  - type: input
+    id: ai-tools
+    attributes:
+      label: AI tools used
+      description: If an AI tool drafted or changed what you submit, name the tool and say what it did. Leave this blank if you used none.
+      placeholder: "Tool name, and what it did"
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you submit
+      options:
+        - label: This comment rates no named organization, holds no personal data and describes no security weakness.
+          required: true
+        - label: I agree that what I submit is a Contribution under the [CTVR Contributor License Agreement](https://github.com/Ogavi-Cyber/ctvr/blob/main/CLA.md), version 1.0.
+          required: true
