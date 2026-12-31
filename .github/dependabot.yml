@@ -1,0 +1,12 @@
+# Checks once a month whether the GitHub actions in .github/workflows have new versions.
+# Updates arrive together in one pull request; nothing is merged automatically.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
