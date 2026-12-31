@@ -11,6 +11,9 @@ let S = {}, A = new Set(), ET = 'company', HJ = '', RM = 'O', hjOther = false;
 const HJP = M.home_jurisdiction, MODES = M.rating_modes, LS = 'ctvr-last-v06';
 const modeName = c => (MODES.find(m => m.code === c) || {name: ''}).name.toLowerCase();
 
+// S[f] is 0 to 4 for a score, null for X (the evidence can't settle it) and undefined until the factor is answered.
+// Only the page treats an unanswered factor differently from X: it shows no class until every factor is answered.
+const unanswered = () => ids.filter(i => S[i] === undefined);
 const val = (s, f, uv) => s[f] == null ? uv : s[f];
 function sub(s, key, uv){
   const spec = M.subscores[key], w = spec.weights;
@@ -55,7 +58,9 @@ function vector(s = S, a = A, et = ET, hj = HJ, rm = RM){
   if (hj) v += '/HJ:' + hj;
   return v + '/RM:' + rm;
 }
-function parse(v){
+// What the browser remembers. An unfinished rating leaves the value of each unanswered factor empty; only restoring accepts that.
+const draft = () => unanswered().reduce((v, i) => v.replace('/' + i + ':X', '/' + i + ':'), vector());
+function parse(v, unfinished = false){
   const want = M.short + ':' + M.version, parts = v.replace(/\s+/g, '').split('/'), head = parts.shift();
   if (!Object.hasOwn(M.accepted_prefixes, head)) throw new Error(/^C?TVR:/.test(head) ? head + ' is not supported. This calculator reads ' + want + ' vectors only; re-rate the organization under the current version.' : 'A vector must start with ' + want + '.');
   const s = {}, a = new Set(), seen = new Set(), okF = new Set(M.floors.filter(f => !f.auto).map(f => f.id)); let et = 'company', hj = '', rm = '';
@@ -68,7 +73,7 @@ function parse(v){
     if (k === 'HJ'){ if (!/^[A-Za-z]{2}$/.test(val)) throw new Error('HJ must be a two-letter country code, for example HJ:US'); hj = val.toUpperCase(); continue; }
     if (k === 'RM'){ if (!MODES.some(m => m.code === val)) throw new Error('RM must be O (outside-in) or I (inside-out)'); rm = val; continue; }
     if (!ids.includes(k)) throw new Error('Unknown factor ' + k);
-    if (/^[0-4]$/.test(val)) s[k] = +val; else if (/^x$/i.test(val)) s[k] = null; else throw new Error('Bad value for ' + k);
+    if (unfinished && val === '') s[k] = undefined; else if (/^[0-4]$/.test(val)) s[k] = +val; else if (/^x$/i.test(val)) s[k] = null; else throw new Error('Bad value for ' + k);
   }
   const missing = ids.filter(i => !(i in s));
   if (missing.length) throw new Error('Missing factor(s): ' + missing.join(', ') + '. Use X for a factor that could not be determined.');
@@ -113,8 +118,8 @@ function build(){
 function render(){
   for (const f of F){
     const v = S[f.id];
-    document.querySelectorAll(`[data-f="${f.id}"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v == null ? 'X' : v))));
-    $('anc-' + f.id).textContent = v == null ? 'Not determined from the available evidence.' : f.anchors[v];
+    document.querySelectorAll(`[data-f="${f.id}"]`).forEach(b => b.setAttribute('aria-pressed', String(v !== undefined && b.dataset.v === String(v === null ? 'X' : v))));
+    $('anc-' + f.id).textContent = v === undefined ? 'Not answered yet.' : v === null ? 'Not determined from the available evidence.' : f.anchors[v];
     const note = (M.entity_types.find(e => e.id === ET) || {notes: {}}).notes[f.id], en = $('en-' + f.id);
     en.hidden = !note; en.textContent = note ? 'For this entity type: ' + note : '';
   }
@@ -130,7 +135,12 @@ function render(){
     isPreset ? `${HJP.presets[HJ].name}: start from the preset list (${HJP.presets[HJ].list_name}). Add any other jurisdiction only through the three-question test.` :
     `${HJ}: decide each jurisdiction with the three-question test.`;
   document.querySelectorAll('[data-a]').forEach(c => c.checked = A.has(c.dataset.a));
-  const p = score(S, A, M.unknown_point_value), lo = score(S, A, 0), hi = score(S, A, 4), unk = ids.some(i => S[i] == null);
+  try { localStorage.setItem(LS, draft()); } catch (e) {}
+  const p = score(S, A, M.unknown_point_value), lo = score(S, A, 0), hi = score(S, A, 4), unk = ids.some(i => S[i] == null), left = unanswered();
+  $('copy').disabled = left.length > 0;
+  $('drv').hidden = left.length === ids.length;
+  if (left.length){ renderOpen(left, lo, hi); return; }
+  $('letter').style.color = '';
   $('letter').textContent = p.cls.id; $('letter').style.background = CLR[p.cls.id];
   $('clsname').textContent = 'Class ' + p.cls.id + ': ' + p.cls.name + (unk && lo.cls.id !== hi.cls.id ? ` (could be ${hi.cls.id}–${lo.cls.id})` : '');
   $('meaning').textContent = p.cls.meaning;
@@ -146,16 +156,33 @@ function render(){
   const fl = M.floors.filter(f => p.floors.includes(f.id));
   $('chips').innerHTML = fl.length ? fl.map(f => `<span class="chip">Floor ${f.id}: ${esc(f.name)}</span>`).join('') : '<span class="chip">No floors applied</span>';
   $('vec').textContent = vector();
-  try { localStorage.setItem(LS, vector()); } catch (e) {}
+}
+// The results panel while factors are unanswered: progress and the possible range, but no letter, score or vector.
+function renderOpen(left, lo, hi){
+  const n = ids.length - left.length;
+  $('letter').textContent = '–'; $('letter').style.background = 'var(--zone)'; $('letter').style.color = 'var(--soft)';
+  $('clsname').textContent = 'Not rated yet';
+  $('meaning').textContent = `${n} of ${ids.length} factors answered. The class appears when every factor has a score or an X.`;
+  for (const k of SUBS){
+    $('v-' + k).textContent = !n ? '–' : lo[k] === hi[k] ? lo[k].toFixed(1) : `${lo[k].toFixed(1)}–${hi[k].toFixed(1)}`;
+    $('b-' + k).style.width = '0%';
+    const r = $('r-' + k); r.style.left = lo[k]*10 + '%'; r.style.width = (n ? (hi[k] - lo[k])*10 : 0) + '%';
+  }
+  $('drv').innerHTML = `<b>Possible so far:</b> Class ${lo.cls.id === hi.cls.id ? hi.cls.id : hi.cls.id + '–' + lo.cls.id}.`;
+  $('sens').textContent = n ? 'Still to answer: ' + left.join(', ') + '.' : 'Choose 0 to 4 for each factor, or X when the evidence can’t settle it.';
+  $('chips').innerHTML = M.floors.filter(f => lo.floors.includes(f.id)).map(f => `<span class="chip">Floor ${f.id}: ${esc(f.name)}</span>`).join('');
+  $('vec').textContent = 'The vector appears here when every factor is answered.';
 }
 
-function load(v){
-  try { const r = parse(v); S = r.s; A = r.a; ET = r.et; HJ = r.hj; RM = r.rm; hjOther = !!(HJ && !HJP.presets[HJ]); if (!HJ) $('hjcode').value = ''; render(); $('msg').textContent = r.note || 'Vector loaded.'; return true; }
+function load(v, unfinished = false){
+  try { const r = parse(v, unfinished); S = r.s; A = r.a; ET = r.et; HJ = r.hj; RM = r.rm; hjOther = !!(HJ && !HJP.presets[HJ]); if (!HJ) $('hjcode').value = ''; render(); $('msg').textContent = r.note || 'Vector loaded.'; return true; }
   catch (e) { $('msg').textContent = e.message; return false; }
 }
 
 function compare(v2){
   let r;
+  const left = unanswered();
+  if (left.length){ $('cout').innerHTML = `<p class="msg">Finish your own rating first. Still to answer: ${left.join(', ')}.</p>`; return; }
   try { r = parse(v2); } catch (e) { $('cout').innerHTML = `<p class="msg">${esc(e.message)}</p>`; return; }
   const pa = score(S, A, M.unknown_point_value), pb = score(r.s, r.a, M.unknown_point_value);
   let within = 0;
@@ -206,12 +233,15 @@ $('sheet').addEventListener('input', e => {
 $('pform').addEventListener('submit', e => { e.preventDefault(); load($('paste').value); });
 $('cform').addEventListener('submit', e => { e.preventDefault(); compare($('cvec').value); });
 $('preset').addEventListener('change', e => { if (e.target.value !== '') { const p = PRESETS[+e.target.value]; if (load(p.vector)) $('msg').textContent = 'Loaded calibration case: ' + p.name + ' (expected Class ' + p.expected_class + ').'; } });
-$('reset').addEventListener('click', () => { S = {}; ids.forEach(i => S[i] = null); A = new Set(); ET = 'company'; HJ = ''; RM = 'O'; hjOther = false; $('hjcode').value = ''; $('msg').textContent = 'Cleared. Every factor is X.'; render(); });
+$('reset').addEventListener('click', () => { S = {}; A = new Set(); ET = 'company'; HJ = ''; RM = 'O'; hjOther = false; $('hjcode').value = ''; $('preset').value = ''; $('cout').innerHTML = ''; $('msg').textContent = 'Cleared.'; render(); });
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(vector()); $('msg').textContent = 'Vector copied.'; }
   catch (e) { $('msg').textContent = 'Copy was blocked here; select the vector text above instead.'; }
 });
 const SAMPLE = PRESETS.findIndex(p => p.name.startsWith('40-person'));
-let start = PRESETS[SAMPLE].vector;
+const sample = PRESETS[SAMPLE].vector;
+let start = sample;
 try { start = localStorage.getItem(LS) || start; } catch (e) {}
-if (!load(start)) load(start = PRESETS[SAMPLE].vector); $('msg').textContent = start === PRESETS[SAMPLE].vector ? 'Showing a sample: ' + PRESETS[SAMPLE].name + ' (fictional).' : 'Restored your last rating.';
+if (!load(start, true)) load(start = sample);
+if (ids.every(i => S[i] == null)){ S = {}; render(); } // nothing scored: show a blank form, not a rating
+$('msg').textContent = start === sample ? 'Showing a sample: ' + PRESETS[SAMPLE].name + ' (fictional).' : unanswered().length === ids.length ? '' : unanswered().length ? 'Restored your unfinished rating.' : 'Restored your last rating.';

@@ -67,6 +67,7 @@ button,input,select{font:inherit;color:inherit}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500}
 .btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn:disabled{background:var(--zone);border-color:var(--line);color:var(--soft);cursor:not-allowed}
 .paste{flex:1 1 220px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:16px}
 .msg{font-size:14px;color:var(--soft);min-height:1.4em;margin:6px 0 0}
 .note{font-size:13px;color:var(--soft);margin:14px 0 0}
@@ -103,7 +104,7 @@ dialog.help::backdrop{background:rgb(10 13 24 / .55)}
     <form class="row" id="cform"><input class="paste" id="cvec" placeholder="Second rater's vector" aria-label="Second rater's vector"><button class="btn" type="submit">Compare</button></form>
     <div id="cout"></div>
   </details>
-  <p class="note">X means the evidence can't settle the factor. It counts as 2, and the range shown scores it at 0 and at 4. Ratings describe target value, including how reachable a product is by design (EX), never security weaknesses such as open vulnerabilities. Official CTVR method material comes only from ctvr.org; the full method is at <a href="https://docs.ctvr.org">docs.ctvr.org</a>.<br>© 2026 Ogavi Holdings LLC. Method: CC BY-SA 4.0. Calculator code: AGPL-3.0-or-later or commercial license; <a href="https://github.com/Ogavi-Cyber/ctvr/tree/main/calculator">source code</a>. CTVR™ and Common Target Value Rating™ are trademarks of Ogavi Holdings LLC; ratings you make here are yours, but please don't describe them as official or certified.</p>
+  <p class="note">X means the evidence can't settle the factor. It counts as 2, and the range shown scores it at 0 and at 4. A factor you haven't answered yet is not an X, so no class appears until all of them are answered. Ratings describe target value, including how reachable a product is by design (EX), never security weaknesses such as open vulnerabilities. Official CTVR method material comes only from ctvr.org; the full method is at <a href="https://docs.ctvr.org">docs.ctvr.org</a>.<br>© 2026 Ogavi Holdings LLC. Method: CC BY-SA 4.0. Calculator code: AGPL-3.0-or-later or commercial license; <a href="https://github.com/Ogavi-Cyber/ctvr/tree/main/calculator">source code</a>. CTVR™ and Common Target Value Rating™ are trademarks of Ogavi Holdings LLC; ratings you make here are yours, but please don't describe them as official or certified.</p>
 </section>
 
 <style>

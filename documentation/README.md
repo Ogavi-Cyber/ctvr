@@ -21,21 +21,21 @@ Until now, there has been no open, repeatable method for both qualifying and qua
 ## What it rates
 
 - Organizations: companies, universities and research institutes, public bodies, and nonprofits, including health systems.
-- Products and other crown jewels: each product or service can be rated separately, and so can other high-value assets, such as a build and signing system or a key dataset. One asset often accounts for most of the value.
+- Products and other crown jewels: Each product or service can be rated separately, and so can other high-value assets, such as a build and signing system or a key dataset. One asset often accounts for most of the value.
 - Three primary adversary scenarios, each with its own score: espionage targeting (ETV), crime and hacktivism targeting (CTV), and disruption targeting (DTV).
 
 ## What it does not rate
 
-- Security posture. CTVR never evaluates vulnerabilities, control gaps, or incidents beyond the public fact that they happened. Exposure by Design (EX) is different: it records how a product is built to be reached, which does not change regardless of how it is secured or when it is patched.
-- People. It never scores employees, founders, or applicants, and never treats nationality, ethnicity, or a name as evidence.
-- Likelihood of an attack on a given day. It rates how much effort adversaries would consider worth spending, which is what security planning needs to know up front.
+- Security posture: CTVR never evaluates vulnerabilities, control gaps, or incidents beyond the public fact that they happened. Exposure by Design (EX) is different: it records how a product is built to be reached, which does not change regardless of how it is secured or when it is patched.
+- People: CTVR never scores employees, founders, or applicants, and never treats nationality, ethnicity, or a name as evidence.
+- Likelihood of an attack on a given day: CTVR rates how much effort adversaries would consider worth spending, which is what security planning needs to know up front.
 
 ## Principles
 
-1. Public evidence for initial ratings. Every outside-in score rests on filings, official advisories, regulations, reputable press, or product documentation that anyone can see. An inside-out rating may also use the organization’s own records; those records stay internal even when the rating is shared.
-2. Reproducible. Two informed raters working from the same evidence should land in the same class. The method is written so they can.
-3. Safe to share. Because it rates targeting attractiveness, including how reachable a target is by design, and never weakness, a rating gives an attacker nothing they do not already know.
-4. Organizations, not people. Geopolitical factors describe operations, money, and partnerships, never individuals.
+1. Public evidence for initial ratings: Every outside-in score rests on filings, official advisories, regulations, reputable press, or product documentation that anyone can see. An inside-out rating may also use the organization’s own records; those records stay internal even when the rating is shared.
+2. Reproducible: Two informed raters working from the same evidence should land in the same class. The method is written so they can.
+3. Safe to share: Because it rates targeting attractiveness, including how reachable a target is by design, and never weakness, a rating gives an attacker nothing they do not already know.
+4. Organizations, not people: Geopolitical factors describe operations, money, and partnerships, never individuals.
 
 ## Who uses it
 
