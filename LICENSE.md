@@ -4,9 +4,9 @@ Copyright 2026 Ogavi Holdings LLC. Different parts of this repository carry diff
 
 | Part | Files | License |
 |---|---|---|
-| Method: methodology, model data, calibration cases | `documentation/` (published at docs.ctvr.org), `model/` | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
+| Method: methodology, model data, calibration cases | `documentation/` (published at docs.ctvr.org), `model/`, and the methodology PDF, `calculator/site/CTVR-Methodology-v0.6.pdf` | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Templates | `templates/`: report and assessment templates, example assessment, Crown Jewel Worksheet (blank) | [CC0 1.0](LICENSES/CC0-1.0.txt) (public domain dedication) |
-| Code: calculator and scorer | `calculator/` (published at calculator.ctvr.org), `scorer/`, `.github/workflows/` | [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt), or a [commercial license](LICENSES/COMMERCIAL.md) from Ogavi Holdings LLC |
+| Code: calculator and scorer | `calculator/` except the methodology PDF (published at calculator.ctvr.org), `scorer/`, `.github/workflows/` | [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt), or a [commercial license](LICENSES/COMMERCIAL.md) from Ogavi Holdings LLC |
 | Names and marks | CTVR, Common Target Value Rating | Not licensed by any of the above. See [TRADEMARKS.md](TRADEMARKS.md) |
 
 The calculator page built from `calculator/` embeds the model data and calibration cases, which stay under CC BY-SA 4.0 inside it.
