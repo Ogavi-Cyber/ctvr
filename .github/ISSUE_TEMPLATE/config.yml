@@ -3,9 +3,6 @@ contact_links:
   - name: Questions and early ideas
     url: https://github.com/Ogavi-Cyber/ctvr/discussions
     about: Ask a question or try out an idea before proposing it.
-  - name: Report a security flaw in the tools
-    url: https://github.com/Ogavi-Cyber/ctvr/security/advisories/new
-    about: Report privately. Never post a security flaw in a public issue.
   - name: How to comment on CTVR
     url: https://docs.ctvr.org/reference/comment-and-contribute
     about: Where to comment, what makes a useful comment and what doesn't belong.
